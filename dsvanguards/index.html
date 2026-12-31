@@ -146,6 +146,54 @@
       text-decoration: underline;
     }
 
+    .dsvg-search-container {
+        position: relative;
+        max-width: 600px;
+        margin: 20px auto 30px auto;
+    }
+
+    .dsvg-search-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 13px 18px 13px 45px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: all 0.25s ease;
+        box-sizing: border-box;
+    }
+
+    .dsvg-search-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .dsvg-search-input:focus {
+        border-color: #8b5cf6;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+    }
+
+    .dsvg-search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        fill: #a78bfa;
+        pointer-events: none;
+    }
+
+    .dsvg-no-results {
+        display: none;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        padding: 25px;
+        font-style: italic;
+    }
+
     footer {
       text-align: center;
       padding: 40px;
@@ -194,6 +242,19 @@
     <h2>Repositório de Troféus (Sites)</h2>
     <p>Abaixo estão os portais criados pela nossa equipe até o momento:</p>
 
+    <div class="dsvg-search-container">
+        <svg class="dsvg-search-icon" viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input 
+            type="text" 
+            id="pesquisaSites" 
+            class="dsvg-search-input" 
+            placeholder="Pesquisar projeto por nome ou tecnologia (ex: ComplexoRP, Neon, Wiki)..." 
+            onkeyup="filtrarSitesDSVG()"
+        >
+    </div>
+
     <a href="https://site-host-hp.vercel.app/" class="link-card">
       <strong>🧙‍♂️ Mundo de Harry Potter</strong><br>
       <small>Escola de Magia e Bruxaria com sistema de casas e principais mágias.</small>
@@ -240,6 +301,8 @@
       <small>Site básico para apresentação de documentos de delegações de Comandos e Delegados de corporações Policiais de uma cidade Roleplay do Multi Theft Auto.</small>
       <h4><small>Ultimo projeto.</small></h4>
     </a>
+
+    <p id="semSitesMsg" class="dsvg-no-results">Nenhum projeto encontrado com esse termo.</p>
 
     <p>Novos projetos estão sendo forjados...</p>
   </main>
@@ -306,6 +369,35 @@
     
     window.scrollTo(0, 0);
   }
+
+  function filtrarSitesDSVG() {
+        const termo = document.getElementById('pesquisaSites').value.toLowerCase().trim();
+        const searchContainer = document.querySelector('.dsvg-search-container');
+        let el = searchContainer.nextElementSibling;
+        let visiveis = 0;
+
+        while (el) {
+            if (el.id !== 'semSitesMsg') {
+                const texto = el.textContent.toLowerCase();
+                const isEmBreve = texto.includes('novos projetos estão sendo forjados');
+
+                if (isEmBreve) {
+                    el.style.display = termo === '' ? '' : 'none';
+                } else if (texto.includes(termo)) {
+                    el.style.display = '';
+                    visiveis++;
+                } else {
+                    el.style.display = 'none';
+                }
+            }
+            el = el.nextElementSibling;
+        }
+
+        const msgVazia = document.getElementById('semSitesMsg');
+        if (msgVazia) {
+            msgVazia.style.display = visiveis === 0 ? 'block' : 'none';
+        }
+    }
 </script>
 
 </body>
